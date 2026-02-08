@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commercial Properties - Zameen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>Zameen</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="buy.html">Buy</a>
+                <a href="rent.html">Rent</a>
+                <a href="plots.html">Plots</a>
+                <a href="commercial.html" class="active">Commercial</a>
+                <a href="properties.html">New Projects</a>
+                <a href="contact.html">Contact</a>
+                <a href="../admin-panel/post-property.html" class="btn-login">Post Property</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>Commercial Properties</h1>
+            <p>Find the perfect space for your business</p>
+        </div>
+    </div>
+
+    <section class="properties-section">
+        <div class="container">
+            <div class="filters">
+                <select id="cityFilter">
+                    <option value="">All Cities</option>
+                </select>
+                <select id="purposeFilter">
+                    <option value="">Buy or Rent</option>
+                    <option value="sale">For Sale</option>
+                    <option value="rent">For Rent</option>
+                </select>
+                <select id="priceFilter">
+                    <option value="">All Prices</option>
+                    <option value="0-100">Under 1 Crore</option>
+                    <option value="100-500">1-5 Crore</option>
+                    <option value="500-1000">5-10 Crore</option>
+                    <option value="1000+">Above 10 Crore</option>
+                </select>
+            </div>
+            <div id="propertiesGrid" class="properties-grid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <span>Zameen</span>
+                    </div>
+                    <p>Pakistan's #1 property portal.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="buy.html">Buy</a></li>
+                        <li><a href="rent.html">Rent</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="buy.html?type=house">Houses</a></li>
+                        <li><a href="buy.html?type=apartment">Apartments</a></li>
+                        <li><a href="commercial.html">Commercial</a></li>
+                        <li><a href="plots.html">Plots</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                        <li><i class="fas fa-envelope"></i> info@zameen.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zameen.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const commercialProperties = allProperties.filter(p => p.propertyType === 'commercial' || p.propertyType === 'office' || p.propertyType === 'shop');
+        
+        function loadCitiesFilter() {
+            const cityFilter = document.getElementById('cityFilter');
+            const cities = [...new Set(allProperties.map(p => p.city))];
+            cities.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                cityFilter.appendChild(option);
+            });
+        }
+
+        displayProperties(commercialProperties);
+
+        document.getElementById('cityFilter').addEventListener('change', filterProperties);
+        document.getElementById('purposeFilter').addEventListener('change', filterProperties);
+        document.getElementById('priceFilter').addEventListener('change', filterProperties);
+
+        function filterProperties() {
+            let filtered = commercialProperties;
+            const city = document.getElementById('cityFilter').value;
+            const purpose = document.getElementById('purposeFilter').value;
+
+            if (city) filtered = filtered.filter(p => p.city === city);
+            if (purpose) filtered = filtered.filter(p => p.category === purpose);
+
+            displayProperties(filtered);
+        }
+
+        function displayProperties(props) {
+            const grid = document.getElementById('propertiesGrid');
+            if (props.length === 0) {
+                grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;padding:40px;color:#64748b;">No commercial properties available at the moment. Check back soon!</p>';
+                return;
+            }
+            grid.innerHTML = props.map(property => `
+                <div class="property-card" onclick="window.location.href='property-detail.html?id=${property._id}'">
+                    <div class="property-image">
+                        <img src="${property.images[0]}" alt="${property.title}">
+                        <span class="badge badge-${property.category}">${property.category}</span>
+                    </div>
+                    <div class="property-info">
+                        <h3>${property.title}</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> ${property.area}, ${property.city}</p>
+                        <div class="property-features">
+                            <span><i class="fas fa-ruler-combined"></i> ${property.size} sqft</span>
+                        </div>
+                        <div class="property-footer">
+                            <div class="price">PKR ${property.price.toLocaleString()}</div>
+                            <div class="type">${property.propertyType}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        loadCitiesFilter();
+    </script>
+</body>
+</html>

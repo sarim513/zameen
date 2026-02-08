@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - PropertyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>Zameen</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="buy.html">Buy</a>
+                <a href="rent.html">Rent</a>
+                <a href="plots.html">Plots</a>
+                <a href="commercial.html">Commercial</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="admin-panel/post-property.html" class="btn-login">Post Property</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>Contact Us</h1>
+        <p>We're here to help you find your dream property</p>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <h3>Call Us</h3>
+                        <p>+92 300 1234567</p>
+                        <p>+92 321 9876543</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email Us</h3>
+                        <p>info@zameen.com</p>
+                        <p>support@zameen.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Visit Us</h3>
+                        <p>Main Office: Karachi</p>
+                        <p>Branch: Lahore, Islamabad</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                        <p>+92 300 1234567</p>
+                    </div>
+                </div>
+                <div class="contact-form-box">
+                    <h2>Send us a Message</h2>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Have a question? Fill out the form below and we'll get back to you shortly.</p>
+                    <form onsubmit="submitContact(event)">
+                        <input type="text" id="contactName" placeholder="Your Name *" required>
+                        <input type="email" id="contactEmail" placeholder="Your Email *" required>
+                        <input type="tel" id="contactPhone" placeholder="Your Phone Number *" required>
+                        <select id="contactSubject" required>
+                            <option value="">Select Subject *</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Property Listing">Property Listing</option>
+                            <option value="Technical Support">Technical Support</option>
+                            <option value="Feedback">Feedback</option>
+                        </select>
+                        <textarea id="contactMessage" rows="5" placeholder="Your Message *" required></textarea>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <span>Zameen</span>
+                    </div>
+                    <p>Pakistan's #1 property portal.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="buy.html">Buy</a></li>
+                        <li><a href="rent.html">Rent</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zameen.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        function submitContact(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const phone = document.getElementById('contactPhone').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            const messageData = {
+                name: name,
+                email: email,
+                phone: phone,
+                subject: subject,
+                message: message,
+                date: new Date().toLocaleString()
+            };
+            
+            let messages = JSON.parse(localStorage.getItem('customerMessages')) || [];
+            messages.unshift(messageData);
+            localStorage.setItem('customerMessages', JSON.stringify(messages));
+            
+            alert(`Thank you ${name}! Your message has been sent successfully. We'll get back to you soon.`);
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Properties - Zameen</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>Zameen</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="buy.html">Buy</a>
+                <a href="rent.html">Rent</a>
+                <a href="plots.html">Plots</a>
+                <a href="commercial.html">Commercial</a>
+                <a href="properties.html" class="active">New Projects</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin-panel/post-property.html" class="btn-login">Post Property</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="container">
+            <h1>All Properties</h1>
+            <p>Browse through our complete collection of properties</p>
+        </div>
+    </div>
+
+    <section class="properties-section">
+        <div class="container">
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">All Purposes</option>
+                    <option value="sale">For Sale</option>
+                    <option value="rent">For Rent</option>
+                </select>
+                <select id="cityFilter">
+                    <option value="">All Cities</option>
+                </select>
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="house">Houses</option>
+                    <option value="apartment">Apartments</option>
+                    <option value="villa">Villas</option>
+                    <option value="plot">Plots</option>
+                    <option value="commercial">Commercial</option>
+                </select>
+                <select id="priceFilter">
+                    <option value="">All Prices</option>
+                    <option value="0-50">Under 50 Lakh</option>
+                    <option value="50-100">50 Lakh - 1 Crore</option>
+                    <option value="100-200">1 Crore - 2 Crore</option>
+                    <option value="200+">Above 2 Crore</option>
+                </select>
+                <select id="bedsFilter">
+                    <option value="">Bedrooms</option>
+                    <option value="1">1 Bed</option>
+                    <option value="2">2 Beds</option>
+                    <option value="3">3 Beds</option>
+                    <option value="4">4+ Beds</option>
+                </select>
+            </div>
+            <div id="propertiesGrid" class="properties-grid"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <span>Zameen</span>
+                    </div>
+                    <p>Pakistan's #1 property portal.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="buy.html">Buy</a></li>
+                        <li><a href="rent.html">Rent</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Popular Searches</h4>
+                    <ul>
+                        <li><a href="buy.html?city=Karachi">Property in Karachi</a></li>
+                        <li><a href="buy.html?city=Lahore">Property in Lahore</a></li>
+                        <li><a href="buy.html?city=Islamabad">Property in Islamabad</a></li>
+                        <li><a href="plots.html">Plots for Sale</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                        <li><i class="fas fa-envelope"></i> info@zameen.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zameen.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        let filteredProperties = [...allProperties];
+
+        function loadCitiesFilter() {
+            const cityFilter = document.getElementById('cityFilter');
+            const cities = [...new Set(allProperties.map(p => p.city))];
+            cities.forEach(city => {
+                const option = document.createElement('option');
+                option.value = city;
+                option.textContent = city;
+                cityFilter.appendChild(option);
+            });
+        }
+
+        function filterProperties() {
+            const category = document.getElementById('categoryFilter').value;
+            const city = document.getElementById('cityFilter').value;
+            const type = document.getElementById('typeFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const beds = document.getElementById('bedsFilter').value;
+
+            filteredProperties = allProperties.filter(p => {
+                if (category && p.category !== category) return false;
+                if (city && p.city !== city) return false;
+                if (type && p.propertyType !== type) return false;
+                if (beds && p.bedrooms < parseInt(beds)) return false;
+                
+                if (price) {
+                    const priceInLakh = p.price / 100000;
+                    if (price === '0-50' && priceInLakh >= 50) return false;
+                    if (price === '50-100' && (priceInLakh < 50 || priceInLakh >= 100)) return false;
+                    if (price === '100-200' && (priceInLakh < 100 || priceInLakh >= 200)) return false;
+                    if (price === '200+' && priceInLakh < 200) return false;
+                }
+                
+                return true;
+            });
+
+            displayProperties();
+        }
+
+        function displayProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            
+            if (filteredProperties.length === 0) {
+                grid.innerHTML = '<p style="text-align:center;grid-column:1/-1;padding:40px;color:#666;">No properties found matching your criteria.</p>';
+                return;
+            }
+
+            grid.innerHTML = filteredProperties.map(property => `
+                <div class="property-card" onclick="window.location.href='property-detail.html?id=${property._id}'">
+                    <div class="property-image">
+                        <img src="${property.images[0]}" alt="${property.title}">
+                        <span class="badge badge-${property.category}">${property.category}</span>
+                    </div>
+                    <div class="property-info">
+                        <h3>${property.title}</h3>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> ${property.area}, ${property.city}</p>
+                        <div class="property-features">
+                            ${property.bedrooms ? `<span><i class="fas fa-bed"></i> ${property.bedrooms} Beds</span>` : ''}
+                            ${property.bathrooms ? `<span><i class="fas fa-bath"></i> ${property.bathrooms} Baths</span>` : ''}
+                            ${property.size ? `<span><i class="fas fa-ruler-combined"></i> ${property.size} sqft</span>` : ''}
+                        </div>
+                        <div class="property-footer">
+                            <div class="price">PKR ${property.price.toLocaleString()}</div>
+                            <div class="type">${property.propertyType}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('categoryFilter').addEventListener('change', filterProperties);
+        document.getElementById('cityFilter').addEventListener('change', filterProperties);
+        document.getElementById('typeFilter').addEventListener('change', filterProperties);
+        document.getElementById('priceFilter').addEventListener('change', filterProperties);
+        document.getElementById('bedsFilter').addEventListener('change', filterProperties);
+
+        loadCitiesFilter();
+        displayProperties();
+    </script>
+</body>
+</html>

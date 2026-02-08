@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropertyHub - Find Your Dream Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>Zameen</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Home</a>
+                <a href="buy.html">Buy</a>
+                <a href="rent.html">Rent</a>
+                <a href="plots.html">Plots</a>
+                <a href="commercial.html">Commercial</a>
+                <a href="properties.html">New Projects</a>
+                <a href="contact.html">Contact</a>
+                <a href="../admin-panel/post-property.html" class="btn-login">Post Property</a>
+                <span id="userMenu"></span>
+            </div>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="animate-fade-in">Find Properties in Pakistan</h1>
+            <p class="animate-fade-in-delay">Buy, Rent or Sell - Find your perfect property</p>
+            
+            <div class="search-container animate-slide-up">
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="sale">Buy</button>
+                    <button class="tab-btn" data-tab="rent">Rent</button>
+                    <button class="tab-btn" data-tab="plot">Plots</button>
+                    <button class="tab-btn" data-tab="commercial">Commercial</button>
+                </div>
+                <div class="search-form">
+                    <div class="search-input">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search by location, property type...">
+                    </div>
+                    <select id="cityFilter">
+                        <option value="">Select City</option>
+                    </select>
+                    <select id="propertyType">
+                        <option value="">Property Type</option>
+                        <option value="house">Houses</option>
+                        <option value="apartment">Flats & Apartments</option>
+                        <option value="villa">Villas</option>
+                        <option value="plot">Plots & Land</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="office">Offices</option>
+                        <option value="shop">Shops</option>
+                    </select>
+                    <button class="btn-search" onclick="searchProperties()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-links-section">
+        <div class="container">
+            <div class="quick-links-grid">
+                <div class="quick-link-card" onclick="window.location.href='buy.html'">
+                    <i class="fas fa-home"></i>
+                    <h3>Buy a Home</h3>
+                    <p>Find houses, flats & apartments for sale</p>
+                </div>
+                <div class="quick-link-card" onclick="window.location.href='rent.html'">
+                    <i class="fas fa-key"></i>
+                    <h3>Rent a Home</h3>
+                    <p>Explore rental properties</p>
+                </div>
+                <div class="quick-link-card" onclick="window.location.href='plots.html'">
+                    <i class="fas fa-map"></i>
+                    <h3>Buy Plots</h3>
+                    <p>Invest in residential & commercial plots</p>
+                </div>
+                <div class="quick-link-card" onclick="window.location.href='commercial.html'">
+                    <i class="fas fa-building"></i>
+                    <h3>Commercial</h3>
+                    <p>Offices, shops & commercial spaces</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card animate-on-scroll">
+                    <i class="fas fa-building"></i>
+                    <h3 id="totalProperties">0</h3>
+                    <p>Properties Listed</p>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <i class="fas fa-users"></i>
+                    <h3>5000+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <i class="fas fa-city"></i>
+                    <h3 id="totalCities">0</h3>
+                    <p>Cities Covered</p>
+                </div>
+                <div class="stat-card animate-on-scroll">
+                    <i class="fas fa-award"></i>
+                    <h3>10+</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="animate-on-scroll">Featured Properties</h2>
+                <p class="animate-on-scroll">Handpicked properties just for you</p>
+            </div>
+            <div id="featuredProperties" class="properties-grid"></div>
+            <div class="text-center">
+                <a href="properties.html" class="btn-primary">View All Properties</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="animate-on-scroll">Popular Locations</h2>
+                <p class="animate-on-scroll">Explore properties in top cities</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card animate-on-scroll" onclick="window.location.href='buy.html?city=Karachi'">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=400" alt="Karachi">
+                    <div class="category-overlay">
+                        <h3>Karachi</h3>
+                        <p>2000+ Properties</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll" onclick="window.location.href='buy.html?city=Lahore'">
+                    <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=400" alt="Lahore">
+                    <div class="category-overlay">
+                        <h3>Lahore</h3>
+                        <p>1500+ Properties</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll" onclick="window.location.href='buy.html?city=Islamabad'">
+                    <img src="https://images.unsplash.com/photo-1584474418364-26d8f1077573?w=400" alt="Islamabad">
+                    <div class="category-overlay">
+                        <h3>Islamabad</h3>
+                        <p>1200+ Properties</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll" onclick="window.location.href='buy.html?city=Rawalpindi'">
+                    <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=400" alt="Rawalpindi">
+                    <div class="category-overlay">
+                        <h3>Rawalpindi</h3>
+                        <p>800+ Properties</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section" style="background: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="animate-on-scroll">Browse by Property Type</h2>
+                <p class="animate-on-scroll">Find the right property for you</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card animate-on-scroll" onclick="window.location.href='buy.html?type=house'">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=300&fit=crop" alt="Houses">
+                    <div class="category-overlay">
+                        <h3>Houses</h3>
+                        <p id="houseCount">0 Properties</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll" onclick="window.location.href='buy.html?type=apartment'">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=300&fit=crop" alt="Apartments">
+                    <div class="category-overlay">
+                        <h3>Apartments</h3>
+                        <p id="apartmentCount">0 Properties</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll" onclick="window.location.href='plots.html'">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=300&fit=crop" alt="Plots">
+                    <div class="category-overlay">
+                        <h3>Plots</h3>
+                        <p id="plotCount">0 Properties</p>
+                    </div>
+                </div>
+                <div class="category-card animate-on-scroll" onclick="window.location.href='commercial.html'">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=300&fit=crop" alt="Commercial">
+                    <div class="category-overlay">
+                        <h3>Commercial</h3>
+                        <p id="commercialCount">0 Properties</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <h2>Want to Sell or Rent Your Property?</h2>
+                <p>Post your property for FREE and reach millions of buyers</p>
+                <a href="../admin-panel/post-property.html" class="btn-cta">Post Property Free</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-home"></i>
+                        <span>Zameen</span>
+                    </div>
+                    <p>Pakistan's #1 property portal. Buy, sell or rent properties across Pakistan.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="properties.html">Properties</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Popular Searches</h4>
+                    <ul>
+                        <li><a href="buy.html?city=Karachi">Property in Karachi</a></li>
+                        <li><a href="buy.html?city=Lahore">Property in Lahore</a></li>
+                        <li><a href="buy.html?city=Islamabad">Property in Islamabad</a></li>
+                        <li><a href="plots.html">Plots for Sale</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                        <li><i class="fas fa-envelope"></i> info@propertyhub.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zameen.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Update user menu
+        const userMenu = document.getElementById('userMenu');
+        if (currentUser) {
+            userMenu.innerHTML = `
+                <a href="dashboard.html" style="color: var(--primary);"><i class="fas fa-user"></i> ${currentUser.name}</a>
+                <a href="#" onclick="logout()" style="color: var(--gray);">Logout</a>
+            `;
+        } else {
+            userMenu.innerHTML = '<a href="login.html" class="btn-login">Login</a>';
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+        }
+        
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        
+        // Update property counts
+        const houseCount = allProperties.filter(p => p.propertyType === 'house').length;
+        const apartmentCount = allProperties.filter(p => p.propertyType === 'apartment').length;
+        const plotCount = allProperties.filter(p => p.propertyType === 'plot').length;
+        const commercialCount = allProperties.filter(p => p.propertyType === 'commercial' || p.propertyType === 'office' || p.propertyType === 'shop').length;
+        
+        document.getElementById('houseCount').textContent = `${houseCount} Properties`;
+        document.getElementById('apartmentCount').textContent = `${apartmentCount} Properties`;
+        document.getElementById('plotCount').textContent = `${plotCount} Properties`;
+        document.getElementById('commercialCount').textContent = `${commercialCount} Properties`;
+    </script>
+</body>
+</html>
